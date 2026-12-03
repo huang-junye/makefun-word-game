@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MORPHLIGHT - one letter in the light</title>
+<link rel="stylesheet" href="./styles.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div class="stage">
+  <header>
+    <h1>MORPHLIGHT</h1>
+    <p class="tagline">One letter in the light. One word at a time. Chain ten morphs to win.</p>
+  </header>
+
+  <div class="hud">
+    <span class="box">Score <b id="score">0</b></span>
+    <span class="box">Morphs <b id="morph-count">0/10</b><span class="dots" id="morph-dots"></span></span>
+    <span class="box">Strikes<span class="strikes" id="strike-marks"></span></span>
+    <span class="box">Word <b id="current-word">----</b></span>
+  </div>
+
+  <div class="spot-wrap">
+    <div class="beam" id="beam"></div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+
+  <div class="message info" id="message">Change only the lit letter. Make a real word.</div>
+  <div class="chain" id="chain"></div>
+
+  <div class="word-row" id="start-row">
+    <button class="action primary" id="start-btn" type="button">Start the chain</button>
+  </div>
+
+  <div class="controls hidden" id="controls">
+    <div class="keys" id="keys"></div>
+    <div class="word-row">
+      <input id="word-input" type="text" maxlength="4" autocomplete="off"
+             aria-label="Type a four-letter word" placeholder="WORD">
+      <button class="action" id="morph-btn" type="button">Morph</button>
+      <button class="action" id="nudge-btn" type="button">Nudge the light (3)</button>
+      <button class="action" id="hint-btn" type="button">Hint (3)</button>
+    </div>
+  </div>
+
+  <section class="howto" id="howto">
+    <h2>How to play</h2>
+    <div class="cols">
+      <ul>
+        <li>A golden spotlight lights <b>one letter</b> of a four-letter word.</li>
+        <li>Change <b>only the lit letter</b> to make a new real word. That is a morph.</li>
+        <li>After every morph, <b>the light moves</b> to a different letter.</li>
+        <li>Chain <b>10 morphs</b> to win. Rarer letters score more points.</li>
+        <li>A word outside the dictionary costs a <b>strike</b>. Three strikes end the chain.</li>
+        <li>You get <b>3 nudges</b> (move the light) and <b>3 hints</b> per round.</li>
+      </ul>
+      <div class="example">
+        <p><b>Example:</b> the light is on the B in <b>BALL</b>.</p>
+        <p>Change B to C: <b>CALL</b>. Morph done, +3 points.</p>
+        <p>The light jumps to letter 2. Change A to E: <b>CELL</b>.</p>
+        <p><b>Controls:</b> click a letter key, press a letter key, or type a whole word and press Enter.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="endpanel hidden" id="endpanel">
+    <h2 id="end-title">Chain complete!</h2>
+    <p id="end-text"></p>
+    <p class="final-chain" id="end-chain"></p>
+    <div class="word-row">
+      <button class="action primary" id="again-btn" type="button">Play again</button>
+    </div>
+  </section>
+
+  <footer>Only the lit letter may change &middot; 10 morphs win &middot; 3 strikes end the chain &middot; Nudges left: <span id="nudges-left">3</span> &middot; Hints left: <span id="hints-left">3</span></footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
